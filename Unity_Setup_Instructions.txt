@@ -1,0 +1,87 @@
+UNITY 2D GRAPPLING HOOK SETUP INSTRUCTIONS
+==========================================
+
+1. SCENE SETUP
+--------------
+- Create a new 2D scene
+- Add ground platforms using Sprites with BoxCollider2D
+- Tag ground objects as "Ground"
+- Set up a Main Camera positioned to view the play area
+
+2. PLAYER SETUP
+---------------
+- Create an empty GameObject named "Player"
+- Add components:
+  * SpriteRenderer (assign a player sprite)
+  * BoxCollider2D
+  * Rigidbody2D
+  * PlayerController script
+  * LineRenderer
+- Create an empty child GameObject named "HookSpawnPoint" positioned at player's center
+- Configure PlayerController script:
+  * Move Speed: 5
+  * Jump Force: 10
+  * Hook Speed: 15
+  * Hook Spawn Point: Drag the HookSpawnPoint child object
+  * Rope Renderer: Drag the LineRenderer component
+- Configure LineRenderer:
+  * Material: Create a simple colored material
+  * Width: 0.1
+  * Position Count: 2
+  * Use World Space: True
+
+3. GRAPPLING HOOK PREFAB SETUP
+------------------------------
+- Create an empty GameObject named "GrapplingHook"
+- Add components:
+  * SpriteRenderer (assign a small hook/projectile sprite)
+  * CircleCollider2D (radius ~0.2)
+  * Rigidbody2D
+  * GrapplingHook script
+- Configure Rigidbody2D:
+  * Mass: 0.5
+  * Linear Drag: 0
+  * Angular Drag: 0
+  * Gravity Scale: 0 (hook travels in straight line)
+- Save as prefab
+- Drag prefab to PlayerController's "Grappling Hook Prefab" field
+
+4. PHYSICS SETTINGS
+-------------------
+- Create Physics Materials 2D:
+  * Player Material: Friction 0.4, Bounciness 0
+  * Hook Material: Friction 0, Bounciness 0.2
+- Apply materials to respective colliders
+
+5. LAYERS (Optional but Recommended)
+------------------------------------
+- Create layers: Player, Hook, Environment
+- Set up layer collision matrix to prevent hook from colliding with player
+- Assign appropriate layers to GameObjects
+
+6. CONTROLS
+-----------
+- WASD or Arrow Keys: Move player
+- Space: Jump
+- Left Mouse Button: Shoot/Release grappling hook
+- Hook automatically attaches to surfaces and pulls player
+
+7. TESTING CHECKLIST
+--------------------
+□ Player moves with WASD/Arrow keys
+□ Player jumps with Space (only when grounded)
+□ Left click shoots grappling hook toward mouse position
+□ Hook travels in straight line toward target
+□ Hook attaches to surfaces on collision
+□ Rope visual appears when hook is attached
+□ Player gets pulled toward hook attachment point
+□ Left click again releases the hook
+□ Hook disappears after traveling too far without hitting anything
+
+TROUBLESHOOTING
+---------------
+- If hook doesn't shoot: Check that grapplingHookPrefab is assigned
+- If rope doesn't appear: Ensure LineRenderer is properly configured
+- If player doesn't get pulled: Check that DistanceJoint2D is being created
+- If hook passes through objects: Verify colliders are properly set up
+- If player can't move: Check Rigidbody2D constraints aren't freezing position

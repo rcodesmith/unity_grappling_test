@@ -1,0 +1,100 @@
+COMPONENT CONFIGURATION REFERENCE
+==================================
+
+PLAYER GAMEOBJECT COMPONENTS
+----------------------------
+Transform:
+- Position: (0, 0, 0)
+- Scale: (1, 1, 1)
+
+SpriteRenderer:
+- Sprite: [Your player sprite]
+- Color: White
+- Sorting Layer: Default
+- Order in Layer: 1
+
+BoxCollider2D:
+- Size: Match sprite bounds
+- Is Trigger: False
+
+Rigidbody2D:
+- Body Type: Dynamic
+- Mass: 1
+- Linear Drag: 1
+- Angular Drag: 5
+- Gravity Scale: 3
+- Freeze Rotation Z: True
+
+PlayerController:
+- Move Speed: 5
+- Jump Force: 10
+- Grappling Hook Prefab: [Assign GrapplingHook prefab]
+- Hook Spawn Point: [Assign HookSpawnPoint child]
+- Hook Speed: 15
+- Rope Renderer: [Assign LineRenderer component]
+
+LineRenderer:
+- Material: [Simple colored material]
+- Color: White or rope color
+- Width: 0.1
+- Positions: 2
+- Use World Space: True
+- Enabled: False (will be enabled by script)
+
+HOOKSPAWNPOINT CHILD OBJECT
+---------------------------
+Transform:
+- Position: (0, 0, 0) relative to player
+- This represents where the hook spawns from
+
+GRAPPLING HOOK PREFAB COMPONENTS
+--------------------------------
+Transform:
+- Position: (0, 0, 0)
+- Scale: (0.5, 0.5, 1) or adjust to hook size
+
+SpriteRenderer:
+- Sprite: [Small hook/projectile sprite]
+- Color: White
+- Sorting Layer: Default
+- Order in Layer: 2
+
+CircleCollider2D:
+- Radius: 0.2
+- Is Trigger: False
+
+Rigidbody2D:
+- Body Type: Dynamic
+- Mass: 0.5
+- Linear Drag: 0
+- Angular Drag: 0
+- Gravity Scale: 0 (important for straight trajectory)
+- Collision Detection: Continuous
+
+GrapplingHook:
+- No public fields to configure
+
+RECOMMENDED PHYSICS MATERIALS
+-----------------------------
+Player Material 2D:
+- Friction: 0.4
+- Bounciness: 0
+
+Hook Material 2D:
+- Friction: 0
+- Bounciness: 0.2
+
+GROUND/PLATFORM SETUP
+---------------------
+For each ground/platform object:
+- Add BoxCollider2D
+- Tag as "Ground"
+- Add Physics Material 2D with friction 0.6, bounciness 0
+
+CAMERA SETUP
+------------
+Main Camera:
+- Position: (0, 0, -10)
+- Projection: Orthographic
+- Size: 5-8 (adjust based on level size)
+- Background: Solid color or skybox
